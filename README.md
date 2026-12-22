@@ -12,21 +12,6 @@ An interactive, dependency-free web app (plain HTML/CSS/JavaScript) for:
 Open `index.html` in a browser. No build step or server is needed.
 Tests: `node test.js` (Node ≥ 14, no packages).
 
-## Deploy on GitHub Pages
-1. Create a public repository and push these files to the root of the `main` branch.
-2. Repository **Settings → Pages → Build and deployment → Deploy from a branch → main / (root)**.
-3. After a minute the site is at `https://<username>.github.io/<repo>/`. Paste that link and the repo link above, and update the "Source on GitHub" link in `index.html`.
-
-## Files
-| File | Purpose |
-|---|---|
-| `core.js` | All engineering calculations (no DOM). Works in the browser and in Node. |
-| `draw.js` | SVG generators for Mohr's circle, stress elements and rosette layout. |
-| `app.js` | User-interface wiring: inputs, results tables, dragging, tabs, units. |
-| `cases.js` | The 8 validation scenarios with independent expected values. |
-| `test.js` | Command-line test runner (cases + 6 000 randomised invariant checks). |
-| `VALIDATION.md` | Hand calculations for every scenario. |
-
 ## Sign conventions
 - Normal stress: **tension +**, compression −.
 - Shear stress τxy: positive when on the face with outward normal **+x** it acts in **+y** (and on the +y face, in +x).
