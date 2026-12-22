@@ -6,7 +6,7 @@ An interactive, dependency-free web app (plain HTML/CSS/JavaScript) for:
 2. **Strain rosette analysis** — rectangular (0°/45°/90°) and delta (0°/60°/120°) rosettes → εx, εy, γxy, principal strains and directions, and principal stresses (isotropic, linear elastic, plane stress), with Mohr's circles and a layout diagram.
 3. **Validation** — 8 documented scenarios recomputed live in the browser.
 
-**Live app:** `<ADD YOUR GITHUB PAGES LINK HERE>`  ·  **Repository:** `<ADD YOUR REPO LINK HERE>`
+**Live app:** `https://witney-koech.github.io/Stress_Calculator/`  ·  **Repository:** `<ADD YOUR REPO LINK HERE>`
 
 ## Run locally
 Open `index.html` in a browser. No build step or server is needed.
