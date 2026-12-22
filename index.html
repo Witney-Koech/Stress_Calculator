@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Stress &amp; Strain Rosette Analyser</title>
+<meta name="description" content="Interactive 2D stress transformation, Mohr's circle and strain rosette analysis (rectangular and delta).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>2D Stress &amp; Strain Rosette Analyser</h1>
+    <p class="sub">Mohr’s circle, stress transformation and strain rosette analysis</p>
+  </div>
+  <div class="unitbar">
+    <label>Stress unit
+      <select id="stressUnit">
+        <option value="MPa" selected>MPa</option>
+        <option value="kPa">kPa</option>
+        <option value="Pa">Pa</option>
+        <option value="GPa">GPa</option>
+        <option value="psi">psi</option>
+        <option value="ksi">ksi</option>
+      </select>
+    </label>
+    <button id="themeBtn" class="ghost" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Analysis mode">
+  <button role="tab" id="tab-stress" aria-controls="panel-stress" aria-selected="true">1 · Stress analysis</button>
+  <button role="tab" id="tab-rosette" aria-controls="panel-rosette" aria-selected="false">2 · Strain rosette</button>
+  <button role="tab" id="tab-valid" aria-controls="panel-valid" aria-selected="false">3 · Validation</button>
+  <button role="tab" id="tab-conv" aria-controls="panel-conv" aria-selected="false">Conventions &amp; equations</button>
+</nav>
+
+<main>
+<!-- ============================ STRESS ============================ -->
+<section id="panel-stress" role="tabpanel" aria-labelledby="tab-stress">
+  <div class="grid">
+    <form class="card inputs" id="stressForm" onsubmit="return false" autocomplete="off">
+      <h2>Inputs</h2>
+      <label>σ<sub>x</sub> <span class="u u-s"></span><input id="sx" type="number" step="any" value="80"></label>
+      <label>σ<sub>y</sub> <span class="u u-s"></span><input id="sy" type="number" step="any" value="20"></label>
+      <label>τ<sub>xy</sub> <span class="u u-s"></span><input id="txy" type="number" step="any" value="30"></label>
+      <label>Plane angle θ (°, CCW from x)
+        <input id="theta" type="number" step="any" value="30">
+      </label>
+      <input id="thetaRange" type="range" min="-180" max="180" step="0.5" value="30" aria-label="Plane angle slider">
+      <div class="row">
+        <button type="button" class="ghost" id="toPrincipal">θ → principal</button>
+        <button type="button" class="ghost" id="toShear">θ → max shear</button>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost" id="clearS">Clear all inputs</button>
+      </div>
+      <div class="row">
+        <select id="presetS" aria-label="Load example"><option value="">Load example…</option></select>
+      </div>
+      <p class="hint">Tip: drag the blue <b>plane-θ</b> point on the Mohr’s circle to rotate the plane.</p>
+      <p id="stressMsg" class="msg" role="alert"></p>
+    </form>
+
+    <div class="card results" aria-live="polite">
+      <h2>Results</h2>
+      <table class="res" id="stressRes"></table>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>Mohr’s circle</h2><div id="mohrS" class="fig"></div>
+      <p class="legend"><span class="k kx"></span> X face <span class="k ky"></span> Y face <span class="k kp"></span> plane θ <span class="k kpole"></span> pole <span class="k kq"></span> principal <span class="k km"></span> max shear</p>
+    </div>
+  </div>
+  <div class="card"><h2>Stress elements</h2><div id="elem" class="fig"></div></div>
+</section>
+
+<!-- ============================ ROSETTE ============================ -->
+<section id="panel-rosette" role="tabpanel" aria-labelledby="tab-rosette" hidden>
+  <div class="grid">
+    <form class="card inputs" id="rosForm" onsubmit="return false" autocomplete="off">
+      <h2>Inputs</h2>
+      <label>Rosette type
+        <select id="rtype">
+          <option value="rect">Rectangular (0°, 45°, 90°)</option>
+          <option value="delta">Delta (0°, 60°, 120°)</option>
+        </select>
+      </label>
+      <label>Strain unit
+        <select id="sunit">
+          <option value="1e-6" selected>microstrain (µε)</option>
+          <option value="1e-3">millistrain (mε)</option>
+          <option value="1">strain (m/m)</option>
+        </select>
+      </label>
+      <label><span id="la">ε<sub>a</sub> (0°)</span><input id="ea" type="number" step="any" value="800"></label>
+      <label><span id="lb">ε<sub>b</sub> (45°)</span><input id="eb" type="number" step="any" value="400"></label>
+      <label><span id="lc">ε<sub>c</sub> (90°)</span><input id="ec" type="number" step="any" value="-200"></label>
+      <label>Young’s modulus E
+        <span class="split"><input id="E" type="number" step="any" value="200" min="0"><select id="Eunit"><option>GPa</option><option>MPa</option><option>Pa</option><option>psi</option><option>ksi</option><option>Msi</option></select></span>
+      </label>
+      <label>Poisson’s ratio ν <input id="nu" type="number" step="any" value="0.3"></label>
+      <div class="row"><button type="button" class="ghost" id="clearR">Clear all inputs</button></div>
+      <div class="row"><select id="presetR" aria-label="Load example"><option value="">Load example…</option></select></div>
+      <p class="hint">Gauge a lies along the reference x-axis; angles of b and c are measured CCW from a.</p>
+      <p id="rosMsg" class="msg" role="alert"></p>
+    </form>
+    <div class="card results" aria-live="polite">
+      <h2>Results</h2>
+      <table class="res" id="rosRes"></table>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Rosette &amp; principal axes</h2><div id="gaugeFig" class="fig"></div></div>
+    <div class="card"><h2>Mohr’s circle of strain</h2><div id="mohrE" class="fig"></div>
+      <p class="legend">Vertical axis is γ/2 (half the engineering shear strain), positive upward.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Mohr’s circle of stress (from rosette)</h2><div id="mohrR" class="fig"></div></div>
+  </div>
+  <div class="card"><h2>Principal-stress element (rotated by θp)</h2><div id="elemR" class="fig"></div></div>
+</section>
+
+<!-- ============================ VALIDATION ============================ -->
+<section id="panel-valid" role="tabpanel" aria-labelledby="tab-valid" hidden>
+  <div class="card">
+    <h2>Validation scenarios</h2>
+    <p>Eight scenarios: four 2D stress cases and four rosette cases (two per rosette type). Expected values were obtained
+      independently of the app’s formulas — by hand (see the README) and by a separate numerical eigen-decomposition / linear solve.
+      The table below recomputes every case <em>live in your browser</em> with the same code the calculators use.</p>
+    <p id="validSummary" class="summary"></p>
+    <div id="validList"></div>
+  </div>
+</section>
+
+<!-- ============================ CONVENTIONS ============================ -->
+<section id="panel-conv" role="tabpanel" aria-labelledby="tab-conv" hidden>
+  <div class="card prose">
+    <h2>Sign conventions</h2>
+    <ul>
+      <li><b>Normal stress:</b> tension is positive, compression negative.</li>
+      <li><b>Shear stress τ<sub>xy</sub>:</b> positive when, on the face whose outward normal is +x, it points in +y (and on the +y face, in +x). The shear on an inclined plane, <b>τ<sub>θ</sub></b>, follows the lecture-notes sign: positive when it acts <b>clockwise</b> on the plane (τ<sub>θ</sub> = ½(σ<sub>x</sub>−σ<sub>y</sub>) sin2θ − τ<sub>xy</sub> cos2θ).</li>
+      <li><b>Angle θ:</b> measured <b>counter-clockwise</b> from the +x axis to the x′ axis of the plane (outward normal of the selected plane).</li>
+      <li><b>Mohr’s circle:</b> horizontal axis σ (or ε), tension to the right; vertical axis τ (or γ/2), <b>positive plotted upward</b>. With the τ<sub>θ</sub> sign above, the x-face is point X = (σ<sub>x</sub>, −τ<sub>xy</sub>) and the y-face is Y = (σ<sub>y</sub>, +τ<sub>xy</sub>). Two perpendicular planes are diametrically opposite points; turning the plane by θ (CCW) moves its point by 2θ (CCW) round the circle.</li>
+      <li><b>Pole point:</b> the vertical line through X meets the circle again at the pole. A line from the pole to the point of any plane is parallel to that plane in the real element, and the angle between that line and the vertical is θ. The blue plane-θ point is the plane you selected.</li>
+      <li><b>Resultant stress:</b> the line from the origin to a plane’s point has length √(σ<sub>θ</sub>² + τ<sub>θ</sub>²); its angle to the σ-axis is the angle of obliquity.</li>
+      <li><b>Strain:</b> engineering shear γ<sub>xy</sub> = 2ε<sub>xy</sub>; tensor shear (γ/2) is used on the strain Mohr’s circle.</li>
+    </ul>
+    <h2>Equations</h2>
+    <h3>Stress</h3>
+    <pre>σavg = (σx + σy)/2       R = √[ ((σx − σy)/2)² + τxy² ]
+σ1,2 = σavg ± R         tan 2θp = 2τxy / (σx − σy)   (σ1 direction via atan2)
+τmax(in-plane) = R, on planes at θp ± 45°, with σ = σavg
+σθ = σavg + ((σx−σy)/2) cos2θ + τxy sin2θ
+σθ+90° = σx + σy − σθ
+τθ = ((σx−σy)/2) sin2θ − τxy cos2θ        (clockwise positive)
+resultant = √(σθ² + τθ²),   obliquity = atan2(τθ, σθ)</pre>
+    <h3>Rosettes (reading ε<sub>a</sub>, ε<sub>b</sub>, ε<sub>c</sub> at 0°, α, 2α from x)</h3>
+    <pre>ε(θ) = εx cos²θ + εy sin²θ + γxy sinθ cosθ
+Rectangular (0,45,90):  εx = εa,  εy = εc,  γxy = 2εb − εa − εc
+Delta (0,60,120):       εx = εa,  εy = [2(εb + εc) − εa]/3,  γxy = 2(εb − εc)/√3
+ε1,2 = (εx+εy)/2 ± √[ ((εx−εy)/2)² + (γxy/2)² ],   tan 2θp = γxy / (εx − εy)</pre>
+    <h3>Plane-stress Hooke’s law</h3>
+    <pre>σx = E/(1−ν²) (εx + ν εy)    σy = E/(1−ν²) (εy + ν εx)    τxy = G γxy,  G = E/[2(1+ν)]
+εz = −ν/(1−ν) (εx + εy)   (out-of-plane strain, σz = 0)</pre>
+    <h2>Assumptions</h2>
+    <ul>
+      <li>Plane stress (σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0), isotropic, linear-elastic, small strains.</li>
+      <li>Rosette gauges are at a single point, perfectly aligned, with no transverse-sensitivity or temperature correction.</li>
+      <li>Rosette gauge a defines the reference x-axis; angles increase CCW.</li>
+      <li>“Maximum in-plane shear” is R. The absolute maximum shear (including the σ<sub>z</sub> = 0 plane) is also shown for completeness.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>All calculations run in your browser; nothing is sent anywhere. <a href="https://github.com/" id="repoLink">Source on GitHub</a></footer>
+
+<script src="core.js"></script>
+<script src="cases.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
