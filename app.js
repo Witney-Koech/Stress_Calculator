@@ -82,8 +82,10 @@
     const sx = num('sx'), sy = num('sy'), txy = num('txy'), th = num('theta');
     const msg = $('stressMsg');
     if ([sx, sy, txy, th].some(v => !isFinite(v))) {
-      msg.textContent = 'Enter numeric values for σx, σy, τxy and θ (or load an example).';
+      const none = ['sx', 'sy', 'txy', 'theta'].every(id => $(id).value.trim() === '');
+      msg.textContent = none ? '' : 'Enter numeric values for σx, σy, τxy and θ (or load an example).';
       ['stressRes', 'mohrS', 'elem'].forEach(id => { $(id).innerHTML = ''; });
+      if (none) $('stressRes').innerHTML = '<tr><td class="empty">Enter σx, σy, τxy and θ on the left to see the results and graphs, or choose “Load example…”.</td></tr>';
       return;
     }
     msg.textContent = '';
@@ -160,7 +162,13 @@
     const a = num('ea'), b = num('eb'), c = num('ec'), Eraw = num('E'), nu = num('nu');
     const msg = $('rosMsg');
     const wipe = () => ['rosRes', 'gaugeFig', 'mohrE', 'mohrR', 'elemR'].forEach(id => { $(id).innerHTML = ''; });
-    if ([a, b, c, Eraw, nu].some(v => !isFinite(v))) { msg.textContent = 'Enter numeric values for the three strains, E and ν (or load an example).'; wipe(); return; }
+    if ([a, b, c, Eraw, nu].some(v => !isFinite(v))) {
+      const none = ['ea', 'eb', 'ec', 'E', 'nu'].every(id => $(id).value.trim() === '');
+      msg.textContent = none ? '' : 'Enter numeric values for the three strains, E and ν (or load an example).';
+      wipe();
+      if (none) $('rosRes').innerHTML = '<tr><td class="empty">Enter the three gauge readings, E and ν on the left to see the results and graphs, or choose “Load example…”.</td></tr>';
+      return;
+    }
     if (Eraw <= 0) { msg.textContent = 'Young’s modulus must be positive.'; wipe(); return; }
     if (nu <= -1 || nu >= 0.5) { msg.textContent = 'Poisson’s ratio must satisfy −1 < ν < 0.5 for an isotropic solid.'; wipe(); return; }
     msg.textContent = '';

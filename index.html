@@ -41,13 +41,13 @@
   <div class="grid">
     <form class="card inputs" id="stressForm" onsubmit="return false" autocomplete="off">
       <h2>Inputs</h2>
-      <label>σ<sub>x</sub> <span class="u u-s"></span><input id="sx" type="number" step="any" value="80"></label>
-      <label>σ<sub>y</sub> <span class="u u-s"></span><input id="sy" type="number" step="any" value="20"></label>
-      <label>τ<sub>xy</sub> <span class="u u-s"></span><input id="txy" type="number" step="any" value="30"></label>
+      <label>σ<sub>x</sub> <span class="u u-s"></span><input id="sx" type="number" step="any" value="" placeholder="e.g. 80"></label>
+      <label>σ<sub>y</sub> <span class="u u-s"></span><input id="sy" type="number" step="any" value="" placeholder="e.g. 20"></label>
+      <label>τ<sub>xy</sub> <span class="u u-s"></span><input id="txy" type="number" step="any" value="" placeholder="e.g. 30"></label>
       <label>Plane angle θ (°, CCW from x)
-        <input id="theta" type="number" step="any" value="30">
+        <input id="theta" type="number" step="any" value="" placeholder="e.g. 30">
       </label>
-      <input id="thetaRange" type="range" min="-180" max="180" step="0.5" value="30" aria-label="Plane angle slider">
+      <input id="thetaRange" type="range" min="-180" max="180" step="0.5" value="0" aria-label="Plane angle slider">
       <div class="row">
         <button type="button" class="ghost" id="toPrincipal">θ → principal</button>
         <button type="button" class="ghost" id="toShear">θ → max shear</button>
@@ -94,13 +94,13 @@
           <option value="1">strain (m/m)</option>
         </select>
       </label>
-      <label><span id="la">ε<sub>a</sub> (0°)</span><input id="ea" type="number" step="any" value="800"></label>
-      <label><span id="lb">ε<sub>b</sub> (45°)</span><input id="eb" type="number" step="any" value="400"></label>
-      <label><span id="lc">ε<sub>c</sub> (90°)</span><input id="ec" type="number" step="any" value="-200"></label>
+      <label><span id="la">ε<sub>a</sub> (0°)</span><input id="ea" type="number" step="any" value="" placeholder="e.g. 800"></label>
+      <label><span id="lb">ε<sub>b</sub> (45°)</span><input id="eb" type="number" step="any" value="" placeholder="e.g. 400"></label>
+      <label><span id="lc">ε<sub>c</sub> (90°)</span><input id="ec" type="number" step="any" value="" placeholder="e.g. -200"></label>
       <label>Young’s modulus E
-        <span class="split"><input id="E" type="number" step="any" value="200" min="0"><select id="Eunit"><option>GPa</option><option>MPa</option><option>Pa</option><option>psi</option><option>ksi</option><option>Msi</option></select></span>
+        <span class="split"><input id="E" type="number" step="any" value="" placeholder="e.g. 200" min="0"><select id="Eunit"><option>GPa</option><option>MPa</option><option>Pa</option><option>psi</option><option>ksi</option><option>Msi</option></select></span>
       </label>
-      <label>Poisson’s ratio ν <input id="nu" type="number" step="any" value="0.3"></label>
+      <label>Poisson’s ratio ν <input id="nu" type="number" step="any" value="" placeholder="e.g. 0.3"></label>
       <div class="row"><button type="button" class="ghost" id="clearR">Clear all inputs</button></div>
       <div class="row"><select id="presetR" aria-label="Load example"><option value="">Load example…</option></select></div>
       <p class="hint">Gauge a lies along the reference x-axis; angles of b and c are measured CCW from a.</p>
@@ -175,7 +175,7 @@ Delta (0,60,120):       εx = εa,  εy = [2(εb + εc) − εa]/3,  γxy = 2(ε
 </section>
 </main>
 
-<footer>All calculations run in your browser; nothing is sent anywhere. <a href="https://github.com/Witney-Koech/Stress_Calculator.git" id="repoLink">Source on GitHub</a></footer>
+<footer>All calculations run in your browser; nothing is sent anywhere. <a href="https://github.com/Witney-Koech/Stress_Calculator" id="repoLink">Source on GitHub</a></footer>
 
 <script src="core.js"></script>
 <script src="cases.js"></script>

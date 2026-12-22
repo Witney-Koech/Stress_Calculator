@@ -125,3 +125,5 @@ footer a{color:var(--accent)}
 .prose h3{margin:16px 0 6px;font-size:.95rem}
 .prose h2{margin-top:20px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.top,main,.tabs,footer{padding-left:14px;padding-right:14px}}
+
+table.res td.empty{color:var(--muted);padding:18px 8px;text-align:left;font-style:italic}
